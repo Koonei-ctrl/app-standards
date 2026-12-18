@@ -246,6 +246,7 @@ you want.
 | [`syntrix-guide`](#syntrix-guide) | Answers "how does Syntrix do X" and writes small Syntrix snippets | No |
 | [`syntrix-debug`](#syntrix-debug) | Follows an event hop by hop to find where it's lost | No |
 | [`syntrix-reports`](#syntrix-reports) | Drafts `.syntrix-report.json` files to import into the Syntrix dashboard | No (writes a report file) |
+| [`koonei-product-factory-v2`](#koonei-product-factory-v2) | Rebuilds a competitor's web app and funnel under a new brand, steps numbered as in Jira | Builds a new app |
 
 Every requirement has an ID: **EV** events, **SX** Syntrix config, **PAY**
 payments, **MD** Stripe metadata, **WH** CRM webhook, **AD** CRM App-data,
@@ -423,6 +424,16 @@ Turns a question into a report file you import into Syntrix.
   copies). For order counts and revenue, the skill uses attribution or funnel
   reports.
 - **Replaces** the older `syntrix-report-builder` skill, so uninstall that one.
+
+---
+
+### koonei-product-factory-v2
+
+The SaaS team's product factory: from a competitor link to a rebuilt web app under a new brand. Its steps match the Jira sprint tasks (1 Start the skill · 2 MVP + product document · 3 Name and domain · 4 Design · 5 Build + test + handover · 6a–6e for the devs).
+
+- **Use it:** in Claude (a Claude project per product, with Claude in Chrome, Figma and GitHub connected), not in a coding agent on an existing app.
+- **Ask:** "Use the koonei-product-factory-v2 skill: <competitor name>, <URL>", or "continue <Brand>" in a later chat.
+- **History:** every earlier version is in [`skills/koonei-product-factory-v2/history/`](skills/koonei-product-factory-v2/history/), and the [changelog](skills/koonei-product-factory-v2/CHANGELOG.md) says what changed in each.
 
 ---
 

@@ -502,7 +502,7 @@ Keeps `skills/` in this repo in step with the skills in Claude. Claude doesn't n
 
 ### Video ad skills
 
-Skills for making paid 9:16 video ads. Start with `ad-router`: it reads the brief and runs the right skills in order.
+Skills for making paid 9:16 video ads, packaged in [`skills/video-ad-skills/`](skills/video-ad-skills/). Start with `ad-router`: it reads the brief and runs the right skills in order.
 
 | Skill | Does |
 | --- | --- |

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" role="img" aria-label="Video Ads Skill">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C6EFF"/><stop offset="1" stop-color="#2846EB"/></linearGradient>
+    <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <g transform="translate(72 92)">
+    <rect x="-30" y="-66" width="60" height="112" rx="12" fill="#4C6EFF" opacity=".45" filter="url(#gl)"/>
+    <rect x="-27" y="-62" width="54" height="104" rx="11" fill="#1B1F3B" opacity=".35" transform="rotate(-18)"/>
+    <rect x="-27" y="-62" width="54" height="104" rx="11" fill="#1B1F3B" opacity=".6" transform="rotate(-9)"/>
+    <rect x="-27" y="-62" width="54" height="104" rx="11" fill="url(#g)"/>
+    <g fill="#FFFFFF" transform="translate(0 -14)">
+      <rect x="-20" y="-6" width="4" height="12" rx="2"/><rect x="-13" y="-14" width="4" height="28" rx="2"/><rect x="-6" y="-9" width="4" height="18" rx="2"/>
+      <rect x="1" y="-20" width="4" height="40" rx="2"/><rect x="8" y="-11" width="4" height="22" rx="2"/><rect x="15" y="-5" width="4" height="10" rx="2"/>
+    </g>
+    <rect x="-18" y="16" width="36" height="9" rx="4.5" fill="#fff" opacity=".95"/>
+    <rect x="-18" y="16" width="14" height="9" rx="4.5" fill="#8FB0FF"/>
+  </g>
+  <text x="150" y="74" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" fill="#1B1F3B" letter-spacing="-1.5">Video Ads <tspan fill="#2846EB">Skill</tspan></text>
+  <text x="152" y="106" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#5B6078" letter-spacing="2.5">BRIEF  ·  VOICE  ·  STORYBOARD  ·  CLIPS  ·  EDIT  ·  DELIVER</text>
+  <text x="152" y="134" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#5B6078" letter-spacing="3" opacity=".8">KOONEI  ×  CLAUDE CODE</text>
+</svg>

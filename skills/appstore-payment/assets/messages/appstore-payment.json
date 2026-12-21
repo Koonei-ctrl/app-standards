@@ -1,0 +1,267 @@
+{
+  "en": {
+    "per": {
+      "day": "{count, plural, one {/day} other {/# days}}",
+      "week": "{count, plural, one {/week} other {/# weeks}}",
+      "month": "{count, plural, one {/month} other {/# months}}",
+      "year": "{count, plural, one {/year} other {/# years}}"
+    },
+    "trial": {
+      "paid": "{today} for {days} days, then {price}{per}",
+      "free": "{days} days free, then {price}{per}",
+      "intro": "{today} today, then {price}{per}"
+    },
+    "wallet": { "label": "Pay {price} with {wallet}" },
+    "tryFor": "Try for {price}",
+    "buttonTerms": "{plan}. Cancel anytime.",
+    "checkout": {
+      "metaTitle": "Checkout",
+      "back": "Back",
+      "title": "Start your plan",
+      "terms": "{plan}. Cancel anytime.",
+      "emailTitle": "Enter your email",
+      "emailHelp": "We’ll send your receipt and your access link here.",
+      "placeholder": "you@example.com",
+      "submit": "Go to payment",
+      "change": "Change",
+      "pay": "Pay {price}",
+      "loading": "Loading…",
+      "unavailable": "Payments aren’t available right now. Please try again later.",
+      "notReady": "Payments are not set up yet.",
+      "paidRedirect": "Payment received. One moment…",
+      "accept": "By paying you accept our <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>."
+    },
+    "payment": {
+      "notReady": "Payments are not set up yet.",
+      "loading": "Loading…",
+      "unavailable": "This plan is not available right now.",
+      "testBuyer": "Test buyer: pay with Stripe’s test card 4242 4242 4242 4242 (any future date, any CVC).",
+      "failed": "The payment did not go through. Please try another card.",
+      "checkDetails": "Please check your payment details.",
+      "priceChanged": "The price has changed: {price} today. Press the button again to continue.",
+      "freeTrial": "free trial",
+      "paid": "Payment confirmed. Thank you!",
+      "pending": "Your payment is processing. We’ll email you when it’s done.",
+      "startTrial": "Start free trial",
+      "pay": "Pay {price}",
+      "processing": "Processing…"
+    },
+    "thankYou": {
+      "title": "You’re in!",
+      "body": "Your payment went through. We’ve emailed your receipt and how to get started.",
+      "cta": "Continue"
+    }
+  },
+  "it": {
+    "per": {
+      "day": "{count, plural, one {/giorno} other {/# giorni}}",
+      "week": "{count, plural, one {/settimana} other {/# settimane}}",
+      "month": "{count, plural, one {/mese} other {/# mesi}}",
+      "year": "{count, plural, one {/anno} other {/# anni}}"
+    },
+    "trial": {
+      "paid": "{today} per {days} giorni, poi {price}{per}",
+      "free": "{days} giorni gratis, poi {price}{per}",
+      "intro": "{today} oggi, poi {price}{per}"
+    },
+    "wallet": { "label": "Paga {price} con {wallet}" },
+    "tryFor": "Prova a {price}",
+    "buttonTerms": "{plan}. Disdici quando vuoi.",
+    "checkout": {
+      "metaTitle": "Pagamento",
+      "back": "Indietro",
+      "title": "Inizia il tuo piano",
+      "terms": "{plan}. Disdici quando vuoi.",
+      "emailTitle": "Inserisci la tua email",
+      "emailHelp": "Ti invieremo qui la ricevuta e il link di accesso.",
+      "placeholder": "tu@esempio.it",
+      "submit": "Vai al pagamento",
+      "change": "Modifica",
+      "pay": "Paga {price}",
+      "loading": "Caricamento…",
+      "unavailable": "I pagamenti non sono disponibili al momento. Riprova più tardi.",
+      "notReady": "I pagamenti non sono ancora configurati.",
+      "paidRedirect": "Pagamento ricevuto. Un attimo…",
+      "accept": "Pagando accetti i nostri <terms>Termini d’uso</terms> e l’<privacy>Informativa sulla privacy</privacy>."
+    },
+    "payment": {
+      "notReady": "I pagamenti non sono ancora configurati.",
+      "loading": "Caricamento…",
+      "unavailable": "Questo piano non è disponibile al momento.",
+      "testBuyer": "Acquirente di prova: paga con la carta di prova Stripe 4242 4242 4242 4242 (qualsiasi data futura, qualsiasi CVC).",
+      "failed": "Il pagamento non è andato a buon fine. Prova con un’altra carta.",
+      "checkDetails": "Controlla i dati di pagamento.",
+      "priceChanged": "Il prezzo è cambiato: {price} oggi. Premi di nuovo il pulsante per continuare.",
+      "freeTrial": "prova gratuita",
+      "paid": "Pagamento confermato. Grazie!",
+      "pending": "Il pagamento è in elaborazione. Ti scriveremo quando sarà completato.",
+      "startTrial": "Inizia la prova gratuita",
+      "pay": "Paga {price}",
+      "processing": "Elaborazione…"
+    },
+    "thankYou": {
+      "title": "Ci sei!",
+      "body": "Il pagamento è andato a buon fine. Ti abbiamo inviato via email la ricevuta e come iniziare.",
+      "cta": "Continua"
+    }
+  },
+  "fr": {
+    "per": {
+      "day": "{count, plural, one {/jour} other {/# jours}}",
+      "week": "{count, plural, one {/semaine} other {/# semaines}}",
+      "month": "{count, plural, one {/mois} other {/# mois}}",
+      "year": "{count, plural, one {/an} other {/# ans}}"
+    },
+    "trial": {
+      "paid": "{today} pendant {days} jours, puis {price}{per}",
+      "free": "{days} jours gratuits, puis {price}{per}",
+      "intro": "{today} aujourd’hui, puis {price}{per}"
+    },
+    "wallet": { "label": "Payer {price} avec {wallet}" },
+    "tryFor": "Essayer pour {price}",
+    "buttonTerms": "{plan}. Résiliable à tout moment.",
+    "checkout": {
+      "metaTitle": "Paiement",
+      "back": "Retour",
+      "title": "Commencez votre abonnement",
+      "terms": "{plan}. Résiliable à tout moment.",
+      "emailTitle": "Saisissez votre e-mail",
+      "emailHelp": "Nous y enverrons votre reçu et votre lien d’accès.",
+      "placeholder": "vous@exemple.fr",
+      "submit": "Passer au paiement",
+      "change": "Modifier",
+      "pay": "Payer {price}",
+      "loading": "Chargement…",
+      "unavailable": "Les paiements ne sont pas disponibles pour le moment. Veuillez réessayer plus tard.",
+      "notReady": "Les paiements ne sont pas encore configurés.",
+      "paidRedirect": "Paiement reçu. Un instant…",
+      "accept": "En payant, vous acceptez nos <terms>Conditions d’utilisation</terms> et notre <privacy>Politique de confidentialité</privacy>."
+    },
+    "payment": {
+      "notReady": "Les paiements ne sont pas encore configurés.",
+      "loading": "Chargement…",
+      "unavailable": "Cette offre n’est pas disponible pour le moment.",
+      "testBuyer": "Acheteur de test : payez avec la carte de test Stripe 4242 4242 4242 4242 (date future, CVC au choix).",
+      "failed": "Le paiement n’a pas abouti. Veuillez essayer une autre carte.",
+      "checkDetails": "Veuillez vérifier vos informations de paiement.",
+      "priceChanged": "Le prix a changé : {price} aujourd’hui. Appuyez à nouveau sur le bouton pour continuer.",
+      "freeTrial": "essai gratuit",
+      "paid": "Paiement confirmé. Merci !",
+      "pending": "Votre paiement est en cours de traitement. Nous vous écrirons dès qu’il sera terminé.",
+      "startTrial": "Commencer l’essai gratuit",
+      "pay": "Payer {price}",
+      "processing": "Traitement…"
+    },
+    "thankYou": {
+      "title": "C’est fait !",
+      "body": "Votre paiement a bien été effectué. Nous vous avons envoyé votre reçu et comment commencer par e-mail.",
+      "cta": "Continuer"
+    }
+  },
+  "de": {
+    "per": {
+      "day": "{count, plural, one {/Tag} other {/# Tage}}",
+      "week": "{count, plural, one {/Woche} other {/# Wochen}}",
+      "month": "{count, plural, one {/Monat} other {/# Monate}}",
+      "year": "{count, plural, one {/Jahr} other {/# Jahre}}"
+    },
+    "trial": {
+      "paid": "{today} für {days} Tage, danach {price}{per}",
+      "free": "{days} Tage kostenlos, danach {price}{per}",
+      "intro": "{today} heute, danach {price}{per}"
+    },
+    "wallet": { "label": "{price} mit {wallet} bezahlen" },
+    "tryFor": "Testen für {price}",
+    "buttonTerms": "{plan}. Jederzeit kündbar.",
+    "checkout": {
+      "metaTitle": "Kasse",
+      "back": "Zurück",
+      "title": "Starte deinen Plan",
+      "terms": "{plan}. Jederzeit kündbar.",
+      "emailTitle": "Gib deine E-Mail-Adresse ein",
+      "emailHelp": "Wir schicken dir hierhin deine Quittung und deinen Zugangslink.",
+      "placeholder": "du@beispiel.de",
+      "submit": "Weiter zur Zahlung",
+      "change": "Ändern",
+      "pay": "{price} bezahlen",
+      "loading": "Wird geladen…",
+      "unavailable": "Zahlungen sind gerade nicht möglich. Bitte versuche es später erneut.",
+      "notReady": "Zahlungen sind noch nicht eingerichtet.",
+      "paidRedirect": "Zahlung erhalten. Einen Moment…",
+      "accept": "Mit der Zahlung akzeptierst du unsere <terms>Nutzungsbedingungen</terms> und unsere <privacy>Datenschutzerklärung</privacy>."
+    },
+    "payment": {
+      "notReady": "Zahlungen sind noch nicht eingerichtet.",
+      "loading": "Wird geladen…",
+      "unavailable": "Dieser Plan ist gerade nicht verfügbar.",
+      "testBuyer": "Testkauf: Bezahle mit der Stripe-Testkarte 4242 4242 4242 4242 (beliebiges zukünftiges Datum, beliebige Prüfziffer).",
+      "failed": "Die Zahlung ist nicht durchgegangen. Bitte versuche es mit einer anderen Karte.",
+      "checkDetails": "Bitte überprüfe deine Zahlungsdaten.",
+      "priceChanged": "Der Preis hat sich geändert: heute {price}. Tippe noch einmal auf den Button, um fortzufahren.",
+      "freeTrial": "kostenloser Test",
+      "paid": "Zahlung bestätigt. Vielen Dank!",
+      "pending": "Deine Zahlung wird bearbeitet. Wir schreiben dir, sobald sie abgeschlossen ist.",
+      "startTrial": "Kostenlosen Test starten",
+      "pay": "{price} bezahlen",
+      "processing": "Wird bearbeitet…"
+    },
+    "thankYou": {
+      "title": "Du bist dabei!",
+      "body": "Deine Zahlung ist eingegangen. Wir haben dir die Quittung und die nächsten Schritte per E-Mail geschickt.",
+      "cta": "Weiter"
+    }
+  },
+  "es": {
+    "per": {
+      "day": "{count, plural, one {/día} other {/# días}}",
+      "week": "{count, plural, one {/semana} other {/# semanas}}",
+      "month": "{count, plural, one {/mes} other {/# meses}}",
+      "year": "{count, plural, one {/año} other {/# años}}"
+    },
+    "trial": {
+      "paid": "{today} durante {days} días, después {price}{per}",
+      "free": "{days} días gratis, después {price}{per}",
+      "intro": "{today} hoy, después {price}{per}"
+    },
+    "wallet": { "label": "Pagar {price} con {wallet}" },
+    "tryFor": "Pruébalo por {price}",
+    "buttonTerms": "{plan}. Cancela cuando quieras.",
+    "checkout": {
+      "metaTitle": "Pago",
+      "back": "Atrás",
+      "title": "Empieza tu plan",
+      "terms": "{plan}. Cancela cuando quieras.",
+      "emailTitle": "Introduce tu email",
+      "emailHelp": "Te enviaremos aquí el recibo y tu enlace de acceso.",
+      "placeholder": "tu@ejemplo.es",
+      "submit": "Ir al pago",
+      "change": "Cambiar",
+      "pay": "Pagar {price}",
+      "loading": "Cargando…",
+      "unavailable": "Los pagos no están disponibles ahora mismo. Inténtalo de nuevo más tarde.",
+      "notReady": "Los pagos aún no están configurados.",
+      "paidRedirect": "Pago recibido. Un momento…",
+      "accept": "Al pagar aceptas nuestros <terms>Términos de uso</terms> y nuestra <privacy>Política de privacidad</privacy>."
+    },
+    "payment": {
+      "notReady": "Los pagos aún no están configurados.",
+      "loading": "Cargando…",
+      "unavailable": "Este plan no está disponible ahora mismo.",
+      "testBuyer": "Comprador de prueba: paga con la tarjeta de prueba de Stripe 4242 4242 4242 4242 (cualquier fecha futura, cualquier CVC).",
+      "failed": "El pago no se ha completado. Prueba con otra tarjeta.",
+      "checkDetails": "Revisa los datos de pago.",
+      "priceChanged": "El precio ha cambiado: {price} hoy. Pulsa el botón otra vez para continuar.",
+      "freeTrial": "prueba gratuita",
+      "paid": "Pago confirmado. ¡Gracias!",
+      "pending": "Tu pago se está procesando. Te escribiremos cuando esté listo.",
+      "startTrial": "Empezar la prueba gratuita",
+      "pay": "Pagar {price}",
+      "processing": "Procesando…"
+    },
+    "thankYou": {
+      "title": "¡Ya está!",
+      "body": "Tu pago se ha completado. Te hemos enviado por email el recibo y cómo empezar.",
+      "cta": "Continuar"
+    }
+  }
+}

@@ -247,6 +247,7 @@ you want.
 | [`syntrix-debug`](#syntrix-debug) | Follows an event hop by hop to find where it's lost | No |
 | [`syntrix-reports`](#syntrix-reports) | Drafts `.syntrix-report.json` files to import into the Syntrix dashboard | No (writes a report file) |
 | [`koonei-product-factory-v2`](#koonei-product-factory-v2) | Rebuilds a competitor's web app and funnel under a new brand, steps numbered as in Jira | Builds a new app |
+| [`appstore-payment`](#appstore-payment) | Adds one-tap Apple Pay / Google Pay (Stripe) to an App Store-style landing, with checkout fallback and thank-you page | Yes, after you confirm |
 
 Every requirement has an ID: **EV** events, **SX** Syntrix config, **PAY**
 payments, **MD** Stripe metadata, **WH** CRM webhook, **AD** CRM App-data,
@@ -434,6 +435,15 @@ The SaaS team's product factory: from a competitor link to a rebuilt web app und
 - **Use it:** in Claude (a Claude project per product, with Claude in Chrome, Figma and GitHub connected), not in a coding agent on an existing app.
 - **Ask:** "Use the koonei-product-factory-v2 skill: <competitor name>, <URL>", or "continue <Brand>" in a later chat.
 - **History:** every earlier version is in [`skills/koonei-product-factory-v2/history/`](skills/koonei-product-factory-v2/history/), and the [changelog](skills/koonei-product-factory-v2/CHANGELOG.md) says what changed in each.
+
+
+### appstore-payment
+
+Wires Stripe payment with one-tap Apple Pay (iPhone) and Google Pay (Android) into an App Store-style landing (`/appstore-landing`), the way fated-cards, MySharpMind, Tonilia and Radiceo do it.
+
+- **Use it:** a Koonei app already has the App Store-style landing and `@koonei/stripe`, and its buy button should pay in one tap.
+- **Ask:** "add Apple Pay / Google Pay to the appstore landing", or "make this landing take payments like fated-cards".
+- **What it does:** adds the wallet button, the merchant-country route, the fallback checkout page (email, then card), the Apple Pay domain file, translations and the thank-you redirect, and lists the Stripe dashboard steps.
 
 ---
 

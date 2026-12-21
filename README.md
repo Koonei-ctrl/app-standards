@@ -253,6 +253,7 @@ you want.
 | [`monorepo-review`](#monorepo-review) | Reviews a Next.js/Node monorepo: code, traffic readiness, DB indexes, exposed secrets | No |
 | [`tonnys-webapp-auto-qa`](#tonnys-webapp-auto-qa) | Risk-based QA of a web app MVP (Mode A / Mode B reports), re-tests and Jira bugs | No (writes reports, logs Jira bugs) |
 | [`project-resources-figma`](#project-resources-figma) | Adds a Figma link to the Claude project's resources.md and comments it on the Jira epic | No (writes resources.md) |
+| [`sync-skill-to-github`](#sync-skill-to-github) | After a skill in this repo is changed in Claude, pushes the saved version here in the same chat | Yes (this repo only) |
 
 Every requirement has an ID: **EV** events, **SX** Syntrix config, **PAY**
 payments, **MD** Stripe metadata, **WH** CRM webhook, **AD** CRM App-data,
@@ -489,6 +490,13 @@ Records a product's Figma link.
 - **Use it:** a Figma design for a product is ready (Claude project with Jira connected).
 - **Ask:** "add this Figma link to the project resources".
 - **You get:** `resources.md` in the attached Claude project created or updated with the link, and the same link posted as a comment on the project's Jira epic.
+
+### sync-skill-to-github
+
+Keeps `skills/` in this repo in step with the skills in Claude. Claude doesn't notify GitHub when a skill is saved, so the chat that changes a skill also pushes it here.
+
+- **Use it:** runs on its own when someone creates or edits a skill that lives in this repo, once they say the change is saved. You can also call it to check every listed skill against the account copy.
+- **You get:** the skill's folder updated on a `skill-update/...` branch with a pull request into `main` (never pushed to `main` directly), README rows kept in step, and a secret check before pushing.
 
 ---
 

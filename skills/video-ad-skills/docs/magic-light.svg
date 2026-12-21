@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" role="img" aria-label="Video Ads Skill">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A3D"/><stop offset="1" stop-color="#FF4F2B"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".34"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#ffffff" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2F55"/><stop offset="1" stop-color="#1B1F3B"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#FF6A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF6A3D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F2EE"/><stop offset="1" stop-color="#A7ABBE"/></linearGradient>
+  </defs>
+  <g transform="translate(22 14)">
+    <!-- box body: side + bottom -->
+    <path d="M30 56 L30 136 Q30 146 40 146 L96 146 Q106 146 106 136 L106 56 Z" fill="#1B1F3B"/>
+    <path d="M106 56 L126 42 L126 122 Q126 132 116 132 L106 136 Z" fill="#2A2F55"/>
+    <!-- glow inside -->
+    <rect x="30" y="56" width="76" height="90" fill="url(#glow)"/>
+    <!-- the ad inside: mini 9:16 card with waveform + caption pill -->
+    <rect x="48" y="66" width="40" height="72" rx="8" fill="url(#g)"/>
+    <g fill="#C8F169"><rect x="56" y="92" width="3" height="10" rx="1.5"/><rect x="61" y="86" width="3" height="22" rx="1.5"/><rect x="66" y="90" width="3" height="14" rx="1.5"/><rect x="71" y="82" width="3" height="30" rx="1.5"/><rect x="76" y="89" width="3" height="16" rx="1.5"/></g>
+    <rect x="55" y="120" width="26" height="6" rx="3" fill="#fff" opacity=".95"/><rect x="55" y="120" width="10" height="6" rx="3" fill="#C8F169"/>
+    <!-- glass front -->
+    <path d="M30 56 L30 136 Q30 146 40 146 L96 146 Q106 146 106 136 L106 56 Z" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M36 62 L70 62 L36 110 Z" fill="#fff" opacity=".10"/>
+    <!-- lid, open to the back -->
+    <path d="M30 56 L106 56 L126 42 L50 42 Z" fill="url(#lid)"/>
+    <path d="M50 42 L126 42 L116 14 L40 14 Z" fill="#3D5AFE" opacity=".85"/>
+    <path d="M50 42 L126 42 L116 14 L40 14 Z" fill="url(#lid)" opacity=".55"/>
+    <!-- wand -->
+    <g transform="rotate(-38 118 96)">
+      <rect x="86" y="92" width="86" height="9" rx="4.5" fill="url(#wand)"/>
+      <rect x="86" y="92" width="26" height="9" rx="4.5" fill="#1B1F3B"/>
+    </g>
+    <!-- star tip + sparkles -->
+    <path d="M152 44 L157 56 L170 58 L160 67 L163 80 L152 73 L141 80 L144 67 L134 58 L147 56 Z" fill="#C8F169"/>
+    <path d="M176 28 L178 34 L184 36 L178 38 L176 44 L174 38 L168 36 L174 34 Z" fill="#C8F169"/>
+    <path d="M134 22 L135.5 26 L140 27.5 L135.5 29 L134 33 L132.5 29 L128 27.5 L132.5 26 Z" fill="#FF8A5B"/>
+    <circle cx="160" cy="92" r="3" fill="#C8F169"/><circle cx="20" cy="40" r="2.5" fill="#FF8A5B"/>
+  </g>
+  <text x="236" y="74" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" fill="#1B1F3B" letter-spacing="-1.5">Video Ads <tspan fill="#FF5A36">Skill</tspan></text>
+  <text x="238" y="106" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#5B6078" letter-spacing="2.5">BRIEF  ·  VOICE  ·  STORYBOARD  ·  CLIPS  ·  EDIT  ·  DELIVER</text>
+  <text x="238" y="134" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#5B6078" letter-spacing="3" opacity=".8">KOONEI  ×  CLAUDE CODE</text>
+</svg>

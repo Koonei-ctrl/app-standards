@@ -1,0 +1,24 @@
+# project.json fields (one per video project folder; every skill reads and updates it)
+
+- **name / code / delivery_name**: working name, brief code (also the Notion Creative and the cost/time log key), the file name the media buyer gets.
+- **glossary**: `{terms, aliases, heygen_glossary_id}`. Brand and name spellings for this client. `aliases` maps a transcript spelling to the right one (`{"jon": "john"}`) so QA doesn't flag it. Fill it on a new client.
+- **voice**: ElevenLabs voice id + model + settings. ALWAYS filled before delivery. A hook variant months later must use the same voice.
+- **master_frame**: Higgsfield job id of the approved master frame. Every shot frame is an edit of it.
+- **edit**:
+  - `pause_min` / `keep`: pause compression. Pauses at or above pause_min are cut to `keep` either side.
+  - `head` / `tail`: room before the first word and after the last.
+  - `xf_cut` / `xf_join`: dissolve inside a line / between lines.
+  - `first_word {clip: word}`: start the clip at this word (Seedance added words before it).
+  - `last_word {clip: word}`: cut the clip after this word (Seedance babble in the tail).
+  - `beat_after {clip: [word, seconds]}`: keep a scripted pause after this word.
+  - `no_cut_after {clip: word}`: never cut after this word (Scribe merged words, e.g. "€19").
+- **face_card**: `{file, crop, line, word, dur, y}`. A photo card at the top from `word` in `line` (e.g. the person the story is about). `y` ≥ 280 (default): the top 14 % is covered by Meta's profile row.
+- **screen_rec**: `{file, crop, line, until_word, end_hold}`.
+  - The app recording replaces the picture over `line` up to `until_word`; the voice continues.
+  - Then the clip comes back for the rest of the line, plus `end_hold` s.
+  - The edit list warns if the recording would play faster than 3x.
+- **outro**: end card in the video's language, joined with a dissolve.
+- **music**: `{file, gap_db}`. Placed gap_db (default 18) under the voice and ducked. null = voice only.
+- **captions**: `{enabled: false}` by default; this team's editor captions. Enable only on request. `y` is the caption BOTTOM as a fraction of height; keep ≤ 0.62 so captions stay above Meta's Reels CTA band (0.65+). Check with `ad-edit/scripts/safe_zone.py pos <project>`.
+- **hooks**: `{"h2": {"dir": "hook2", "replaces": [1, 2], "name": "..._H2", "code": "..."}}`. Used by hook-variant.
+- **clean_master**: always keep a caption-free final; captioned copies are extra files.

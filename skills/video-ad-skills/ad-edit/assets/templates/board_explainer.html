@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brands/example.css">
+<!-- BOARD EXPLAINER (full-frame background, no alpha): the "podcast card on a paper board" style from a style card.
+     The talking footage is composited LATER into the card slot (CARD rect below) by build_edit / ffmpeg; this page draws
+     everything else: the paper, the card shadow, the two-tone caption under the card, the hand-drawn icon row standing on a
+     horizon line, and the tiny caps labels. Icons pop on the spoken word; a scene change slides the row left.
+     Edit the CONFIG block: times are seconds from THIS clip's start (the board's first frame), from the voice word times.
+     Render: render_html.py board_explainer.html board.mp4 --dur <seconds>   (then overlay the footage into CARD) -->
+<style>
+:root{--acc:var(--coral);--paper-b:var(--paper)}
+body{background:var(--paper-b)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(0,0,0,0) 55%,rgba(30,35,38,.07) 100%)}
+.cardshadow{position:absolute;border-radius:58px;box-shadow:0 30px 70px rgba(30,35,38,.18),0 4px 10px rgba(30,35,38,.08);background:#d9d2c6}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font:800 66px/1.15 Inter;letter-spacing:-.02em;color:var(--ink);opacity:0}
+.cap b{color:var(--acc);font-weight:800}
+.row{position:absolute;left:0;right:0;height:420px;overflow:visible}
+.hz{position:absolute;left:120px;right:120px;height:5px;background:var(--ink);border-radius:3px;transform:rotate(-.25deg)}
+.ic{position:absolute;bottom:0;transform-origin:50% 100%;opacity:0}
+.lab{position:absolute;left:0;right:0;text-align:center;font:600 30px Inter;letter-spacing:.24em;color:var(--muted);opacity:0}
+svg{overflow:visible}
+</style></head>
+<body><div class="vig"></div>
+<div class="cardshadow" id="cardshadow"></div>
+<div id="caps"></div>
+<div class="row" id="row"><div class="hz" id="hz"></div></div>
+<div class="lab" id="lab"></div>
+<script>
+// ------------------------------------------------------------------ CONFIG (edit per ad)
+const CARD={x:105,y:150,w:870,h:640};           // where the footage card sits (frame px, 1080x1920): near-square, y 0.08-0.41, like the reference
+const CAP_Y=840;                                 // caption line (y 0.44)
+const ROW_Y=880, ROW_H=320;                      // icon row box; its bottom is the horizon line (y 0.625)
+const LAB_Y=1222;                                // labels under the horizon, still inside Meta's safe middle
+const INK="#1E2326", ACC=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||"#7A4E2D";
+// captions: [start, end, "words", keyIndex or -1]
+const CAPS=window.CAPS||[[0,1.0,"Your brand, from",-1],[1.0,2.8,"one small idea",1],[2.8,4.8,"to the whole story",-1]];
+// scenes: {at, out, label, icons:[{id, at, x, w, h}], slide:{at,dx}}  -- icons are drawn by draw(id) below
+const SCENES=window.SCENES||[{at:0,out:4.8,label:"ROOT",labelAt:2.3,icons:[{id:"seedling",at:2.1,x:450,w:180,h:220,wob:3}]}];   // icons 20-40 % of the width read as the reference; smaller reads as clipart
+// ------------------------------------------------------------------ icon library (hand-drawn look: round caps, slight wobble)
+const S=(w,h,inner)=>`<svg width="${w}" height="${h}" viewBox="0 0 100 100" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const LIB={
+ seedling:(w,h)=>S(w,h,`<path d="M50 95 V55"/><path d="M50 60 C30 60 25 40 20 35 C40 33 52 45 50 60Z" fill="${ACC}" stroke="${ACC}"/><path d="M50 50 C70 50 75 30 80 25 C60 23 48 35 50 50Z" fill="${ACC}" stroke="${ACC}"/><path d="M50 95 C40 98 30 96 22 99 M50 95 C60 98 70 96 78 99 M50 95 V99"/>`),
+ figure:(w,h,col)=>S(w,h,`<circle cx="50" cy="18" r="11" fill="${col||INK}" stroke="none"/><path d="M38 38 H62 L66 70 H58 L56 98 H44 L42 70 H34 Z" fill="${col||INK}" stroke="none"/>`),
+ line:(w,h)=>S(w,h,`<path d="M50 0 V100"/>`),
+ tree:(w,h)=>S(w,h,`<path d="M50 98 V55"/><path d="M50 60 C35 55 28 40 30 25 M50 60 C65 55 72 40 70 25 M50 50 C45 38 48 28 50 20"/><circle cx="30" cy="22" r="8" fill="${ACC}" stroke="none"/><circle cx="70" cy="22" r="8" fill="${ACC}" stroke="none"/><circle cx="50" cy="16" r="8" fill="${ACC}" stroke="none"/>`),
+ pcard:(w,h)=>S(w,h,`<rect x="12" y="8" width="76" height="86" rx="8" fill="#EADFCF"/><g id="g_photo"><circle cx="50" cy="32" r="14" fill="#fff"/><circle cx="50" cy="28" r="5" fill="${INK}" stroke="none"/><path d="M40 42 C44 36 56 36 60 42" fill="${INK}" stroke="none"/></g>`),
+ pdate:(w,h)=>S(w,h,`<path d="M30 60 H70"/>`),
+ pplace:(w,h)=>S(w,h,`<path d="M50 88 C40 76 34 70 34 62 A16 16 0 0 1 66 62 C66 70 60 76 50 88Z" fill="${ACC}" stroke="${ACC}"/><circle cx="50" cy="62" r="5" fill="#fff" stroke="none"/>`),
+ pstory:(w,h)=>S(w,h,`<path d="M30 30 Q30 18 42 18 Q38 30 30 30Z M56 30 Q56 18 68 18 Q64 30 56 30Z" fill="${ACC}" stroke="${ACC}"/>`),
+ recipe:(w,h)=>S(w,h,`<rect x="14" y="10" width="72" height="84" rx="6" fill="#fff"/><path d="M26 30 H74 M26 44 H66 M26 58 H70 M26 72 H58"/><path d="M60 14 l14 -10 l10 10 l-14 10z" fill="${ACC}" stroke="${ACC}"/>`),
+ ship:(w,h)=>S(w,h,`<path d="M10 70 H90 L80 90 H20 Z" fill="${INK}" stroke="none"/><path d="M30 70 V45 H70 V70"/><path d="M42 45 V30 H58 V45"/><path d="M48 30 V18"/><path d="M4 95 C14 90 22 100 32 95 C42 90 50 100 60 95 C70 90 78 100 96 95" stroke="${ACC}"/>`),
+ frame:(w,h)=>S(w,h,`<path d="M4 92 H96"/><rect x="24" y="22" width="52" height="66" rx="3" fill="#fff"/><rect x="30" y="28" width="40" height="54" fill="#EADFCF" stroke="none"/><path d="M50 82 V42 M50 60 C42 56 38 48 40 42 M50 56 C58 52 62 46 60 40" stroke="${ACC}" stroke-width="3"/><ellipse cx="12" cy="92" rx="8" ry="3" fill="#fff"/><ellipse cx="88" cy="92" rx="8" ry="3" fill="#fff"/>`),
+ qmark:(w,h)=>S(w,h,`<text x="50" y="80" font-family="Inter" font-weight="800" font-size="90" fill="${ACC}" stroke="none" text-anchor="middle">?</text>`),
+};
+// ------------------------------------------------------------------ build
+const cs=document.getElementById('cardshadow'); cs.style.left=CARD.x+'px'; cs.style.top=CARD.y+'px'; cs.style.width=CARD.w+'px'; cs.style.height=CARD.h+'px';
+const capsEl=document.getElementById('caps');
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='cap';d.id='cap'+i;d.style.top=CAP_Y+'px';
+  const ws=c[2].split(' ');d.innerHTML=ws.map((w,k)=>k===c[3]?`<b>${w}</b>`:w).join(' ');capsEl.appendChild(d);});
+const row=document.getElementById('row'); row.style.top=ROW_Y+'px'; row.style.height=ROW_H+'px';
+const hz=document.getElementById('hz'); hz.style.bottom='0px';
+const lab=document.getElementById('lab'); lab.style.top=LAB_Y+'px';
+const ICONS=[];
+SCENES.forEach((sc,si)=>sc.icons.forEach((ic,k)=>{const d=document.createElement('div');d.className='ic';d.id=`ic${si}_${k}`;
+  d.style.left=ic.x+'px';d.style.width=ic.w+'px';d.style.height=ic.h+'px';d.style.bottom=(ic.lift||0)+'px';
+  d.innerHTML=(LIB[ic.id]||LIB.qmark)(ic.w,ic.h,ic.col);row.appendChild(d);ICONS.push({el:d,sc,ic});}));
+const ease=x=>{const c=1.70158+1;return 1+c*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2)};
+const clamp=(v)=>Math.min(1,Math.max(0,v));
+window.seek=t=>{
+  CAPS.forEach((c,i)=>{const el=document.getElementById('cap'+i);el.style.opacity=(t>=c[0]&&t<c[1])?1:0;});
+  // active scene: the last one whose at <= t
+  let cur=null; SCENES.forEach(sc=>{if(t>=sc.at) cur=sc;});
+  lab.textContent=cur&&cur.label||''; lab.style.opacity=cur&&t>=cur.at+(cur.labelAt||0.2)?1:0;
+  // row slide: each scene may slide the whole row left on entry (dx px over .3 s)
+  let dx=0; SCENES.forEach(sc=>{if(sc.slide&&t>=sc.slide.at){dx+=sc.slide.dx*ease(clamp((t-sc.slide.at)/.3));}});
+  row.style.transform=`translateX(${dx}px)`;
+  ICONS.forEach(({el,sc,ic})=>{const vis=t>=sc.at&&(sc.out===undefined||t<sc.out);
+    const k=clamp((t-ic.at)/.15); el.style.opacity=(vis&&k>0)?1:0;
+    const wob=(ic.wob||0)*Math.sin((t-ic.at)*18)*(1-k);
+    el.style.transform=`scale(${k>0?0.2+0.8*ease(k):0.2}) rotate(${wob}deg)`;
+    if(ic.drift){el.style.left=(ic.x+ic.drift*clamp((t-ic.at)/ (ic.driftT||1)))+'px';}
+  });
+};
+</script></body></html>

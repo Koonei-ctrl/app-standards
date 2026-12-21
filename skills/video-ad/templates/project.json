@@ -1,0 +1,67 @@
+{
+  "name": "PIXAR_GRWM_CO#-B#-H#",
+  "client": "<client name>",
+  "code": "<ANGLE>/ <CODE>-H1",
+  "format": "PIXAR-GRWM",
+  "language": "it",
+  "delivery_name": "<ANGLE>_VID_<FORMAT>_<CODE>-H1_<LANG>.mp4",
+  "style": "short name of the saved house style, or a 2-line description",
+  "glossary": {
+    "terms": [
+      "<Brand Name>"
+    ],
+    "aliases": {
+      "<transcript spelling>": "<right spelling>"
+    },
+    "heygen_glossary_id": null
+  },
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "<voice name>",
+    "id": "<elevenlabs voice id>",
+    "model": "eleven_v4",
+    "language_code": "it",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    }
+  },
+  "master_frame": {
+    "job_id": "<higgsfield job id of the approved master>",
+    "file": "01_FRAMES/MASTER.png"
+  },
+  "frames_log": "01_FRAMES/frames_jobs.tsv",
+  "clips_dir": "03_CLIPS_SEEDANCE_480p",
+  "transcripts_dir": "TRANSCRIPTS/clips",
+  "script": "02_AUDIO/script.tsv",
+  "edit": {
+    "pause_min": 0.35,
+    "keep": 0.12,
+    "head": 0.1,
+    "tail": 0.14,
+    "xf_cut": 0.12,
+    "xf_join": 0.2,
+    "first_word": {},
+    "last_word": {},
+    "beat_after": {},
+    "no_cut_after": {}
+  },
+  "face_card": null,
+  "screen_rec": null,
+  "outro": "00_REF/<outro in the video's language>.mp4",
+  "music": null,
+  "captions": {
+    "enabled": false,
+    "words_per_group": 3,
+    "size": 78,
+    "y": 0.60,
+    "font": "Plus Jakarta Sans ExtraBold",
+    "fonts_dir": "fonts",
+    "highlight": []
+  },
+  "hooks": {},
+  "clean_master": "<NAME>_FINAL.mp4 (never captioned)",
+  "deliverables": []
+}

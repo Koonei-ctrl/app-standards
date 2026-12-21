@@ -500,6 +500,27 @@ Keeps `skills/` in this repo in step with the skills in Claude. Claude doesn't n
 
 ---
 
+### Video ad skills
+
+Skills for making paid 9:16 video ads. Start with `ad-router`: it reads the brief and runs the right skills in order.
+
+| Skill | Does |
+| --- | --- |
+| ad-router | Entry point: routes any ad request to the right skills |
+| video-ad | New ad end to end: casting, frames, voice, lip-sync, assembly |
+| ad-script | Writes the spoken script when the brief has none |
+| shot-planner | Storyboard and animatic before any video is generated |
+| style-reference | Turns a reference ad into a style card |
+| ad-edit | Edit, motion graphics, sound design, QA |
+| captions | Word-by-word house-style captions |
+| effects / effects-picker | 51 talking-head effects, and where to place them |
+| hook-variant | New hook (H2, H3...) on an existing ad |
+| ad-fix | Fix a delivered ad without remaking it |
+| ad-localize / heygen-lipsync | Translate and lip-sync into other languages |
+| image-model-picker | Picks the right image model per job |
+| cast-lineup, location-plate, ensemble-master, camera-angle, free-coverage | Group scenes and extra camera angles |
+| context-saver | Saves a client's context.md to memory |
+
 ## Maintaining this repo
 
 The single source of truth is the root [`references/`](references/) folder:

@@ -1,0 +1,48 @@
+{
+  "_note": "The `emailCheck` messages per locale, in ICU format (next-intl, FormatJS): <fix>…</fix> wraps the one-tap fix. For react-i18next write {{email}} and {{domain}} instead of {email} and {domain}. A locale not listed: translate from `en`. Do not copy this _note key.",
+  "en": {
+    "suggestion": "Did you mean <fix>{email}</fix>?",
+    "invalid": "Please check your email address. It doesn’t look quite right.",
+    "noMail": "{domain} can’t receive email. Please check it for a typo."
+  },
+  "it": {
+    "suggestion": "Intendevi <fix>{email}</fix>?",
+    "invalid": "Controlla il tuo indirizzo email: sembra non essere corretto.",
+    "noMail": "{domain} non può ricevere email. Controlla che non ci siano errori di battitura."
+  },
+  "fr": {
+    "suggestion": "Vouliez-vous dire <fix>{email}</fix> ?",
+    "invalid": "Vérifiez votre adresse e-mail : elle ne semble pas correcte.",
+    "noMail": "{domain} ne peut pas recevoir d’e-mails. Vérifiez qu’il n’y a pas de faute de frappe."
+  },
+  "de": {
+    "suggestion": "Meinten Sie <fix>{email}</fix>?",
+    "invalid": "Bitte überprüfen Sie Ihre E-Mail-Adresse. Sie scheint nicht ganz richtig zu sein.",
+    "noMail": "{domain} kann keine E-Mails empfangen. Bitte prüfen Sie die Adresse auf Tippfehler."
+  },
+  "es": {
+    "suggestion": "¿Quisiste decir <fix>{email}</fix>?",
+    "invalid": "Revisa tu dirección de correo electrónico: parece que no es correcta.",
+    "noMail": "{domain} no puede recibir correos. Revisa si hay algún error tipográfico."
+  },
+  "pt": {
+    "suggestion": "Quis dizer <fix>{email}</fix>?",
+    "invalid": "Verifique o seu endereço de e-mail: parece não estar correto.",
+    "noMail": "{domain} não pode receber e-mails. Verifique se está escrito corretamente."
+  },
+  "pt-br": {
+    "suggestion": "Você quis dizer <fix>{email}</fix>?",
+    "invalid": "Verifique seu endereço de e-mail: parece que ele não está correto.",
+    "noMail": "{domain} não pode receber e-mails. Verifique se há algum erro de digitação."
+  },
+  "nl": {
+    "suggestion": "Bedoelde je <fix>{email}</fix>?",
+    "invalid": "Controleer je e-mailadres: het lijkt niet helemaal te kloppen.",
+    "noMail": "{domain} kan geen e-mail ontvangen. Controleer het op typefouten."
+  },
+  "pl": {
+    "suggestion": "Czy chodziło Ci o <fix>{email}</fix>?",
+    "invalid": "Sprawdź swój adres e-mail – wygląda na nieprawidłowy.",
+    "noMail": "{domain} nie może odbierać e-maili. Sprawdź, czy nie ma literówki."
+  }
+}

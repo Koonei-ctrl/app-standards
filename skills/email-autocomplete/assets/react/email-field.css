@@ -1,0 +1,164 @@
+/* Email fields (email-field.tsx, email-hint.tsx): the provider list that drops open from the
+   input, and the hint line under it. Append to the project's global stylesheet, AFTER any
+   Tailwind import (or convert to a CSS module / styled components if that's the project's
+   way: references/structure.md).
+
+   This file is the product's code once copied: match it to the product's design (SKILL.md:
+   "Match the product's design", references/design.md). Set the variables from the product's tokens, and change
+   the rules themselves when the product's menus have a look the variables can't express.
+   It sits in the `components` layer, so utility classes passed through `classNames` win. */
+@layer components {
+  :root {
+    /* Colour */
+    --email-field-surface: #ffffff;
+    --email-field-border: rgba(15, 23, 42, 0.12);
+    --email-field-text: #0f172a;
+    --email-field-muted: #64748b;
+    --email-field-active: #f1f5f9;
+    --email-field-active-text: var(--email-field-text);
+    --email-field-accent: #2563eb;
+    --email-field-error: #c63b1c;
+    --email-field-hint-color: var(--email-field-text);
+
+    /* Shape and elevation */
+    --email-field-radius: 12px;
+    --email-field-border-width: 1px;
+    --email-field-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --email-field-z: 30;
+
+    /* Spacing */
+    --email-field-offset: 4px; /* gap between the input and the list */
+    --email-field-list-padding: 4px 0; /* inside the list, around the options */
+    --email-field-option-padding: 10px 16px;
+    --email-field-option-radius: 0; /* > 0 for inset items, with horizontal list padding */
+    --email-field-hint-gap: 8px; /* between the input and the hint */
+
+    /* Type */
+    --email-field-font: inherit;
+    --email-field-font-size: 15px; /* match the input's own text */
+    --email-field-line-height: 20px;
+    --email-field-domain-weight: 500;
+    --email-field-hint-size: 14px; /* match the form's error / helper text */
+    --email-field-hint-line-height: 20px;
+    --email-field-error-weight: 500;
+    --email-field-fix-weight: 600;
+
+    /* Motion */
+    --email-field-duration: 0.18s;
+    --email-field-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .email-field {
+    width: 100%;
+    min-width: 0;
+  }
+  .email-field__control {
+    position: relative;
+  }
+
+  .email-field__list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: var(--email-field-z);
+    margin: var(--email-field-offset) 0 0;
+    padding: var(--email-field-list-padding);
+    list-style: none;
+    overflow: hidden;
+    text-align: left;
+    font-family: var(--email-field-font);
+    background: var(--email-field-surface);
+    border: var(--email-field-border-width) solid var(--email-field-border);
+    border-radius: var(--email-field-radius);
+    box-shadow: var(--email-field-shadow);
+    transform-origin: top center;
+    animation: email-field-list-in var(--email-field-duration) var(--email-field-ease) both;
+  }
+  .email-field__option {
+    cursor: pointer;
+    padding: var(--email-field-option-padding);
+    border-radius: var(--email-field-option-radius);
+    font-size: var(--email-field-font-size);
+    line-height: var(--email-field-line-height);
+    color: var(--email-field-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 150ms, color 150ms;
+  }
+  .email-field__option[aria-selected="true"] {
+    background: var(--email-field-active);
+    color: var(--email-field-active-text);
+  }
+  .email-field__local {
+    color: var(--email-field-muted);
+  }
+  .email-field__option[aria-selected="true"] .email-field__local {
+    color: inherit;
+    opacity: 0.75;
+  }
+  .email-field__domain {
+    font-weight: var(--email-field-domain-weight);
+  }
+
+  .email-field__hint {
+    margin: var(--email-field-hint-gap) 0 0;
+    font-family: var(--email-field-font);
+    font-size: var(--email-field-hint-size);
+    line-height: var(--email-field-hint-line-height);
+    text-align: left;
+    color: var(--email-field-hint-color);
+    animation: email-field-hint-in 0.22s ease-out both;
+  }
+  .email-field__hint--error {
+    color: var(--email-field-error);
+    font-weight: var(--email-field-error-weight);
+  }
+  .email-field__fix {
+    font: inherit;
+    font-weight: var(--email-field-fix-weight);
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .email-field__fix:hover {
+    color: var(--email-field-accent);
+  }
+  .email-field__fix:focus-visible {
+    outline: 2px solid var(--email-field-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @keyframes email-field-list-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes email-field-hint-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .email-field__list,
+    .email-field__hint {
+      animation: none;
+    }
+  }
+}

@@ -248,6 +248,11 @@ you want.
 | [`syntrix-reports`](#syntrix-reports) | Drafts `.syntrix-report.json` files to import into the Syntrix dashboard | No (writes a report file) |
 | [`koonei-product-factory-v2`](#koonei-product-factory-v2) | Rebuilds a competitor's web app and funnel under a new brand, steps numbered as in Jira | Builds a new app |
 | [`appstore-payment`](#appstore-payment) | Adds one-tap Apple Pay / Google Pay (Stripe) to an App Store-style landing, with checkout fallback and thank-you page | Yes, after you confirm |
+| [`syntrix-events-check`](#syntrix-events-check) | Checks which Syntrix events a product needs, and which are placed right, missing or wrong (code + live store) | No |
+| [`email-autocomplete`](#email-autocomplete) | Adds provider autocomplete, "Did you mean…" typo fix and domain checks to every email input | Yes |
+| [`monorepo-review`](#monorepo-review) | Reviews a Next.js/Node monorepo: code, traffic readiness, DB indexes, exposed secrets | No |
+| [`tonnys-webapp-auto-qa`](#tonnys-webapp-auto-qa) | Risk-based QA of a web app MVP (Mode A / Mode B reports), re-tests and Jira bugs | No (writes reports, logs Jira bugs) |
+| [`project-resources-figma`](#project-resources-figma) | Adds a Figma link to the Claude project's resources.md and comments it on the Jira epic | No (writes resources.md) |
 
 Every requirement has an ID: **EV** events, **SX** Syntrix config, **PAY**
 payments, **MD** Stripe metadata, **WH** CRM webhook, **AD** CRM App-data,
@@ -444,6 +449,46 @@ Wires Stripe payment with one-tap Apple Pay (iPhone) and Google Pay (Android) in
 - **Use it:** a Koonei app already has the App Store-style landing and `@koonei/stripe`, and its buy button should pay in one tap.
 - **Ask:** "add Apple Pay / Google Pay to the appstore landing", or "make this landing take payments like fated-cards".
 - **What it does:** adds the wallet button, the merchant-country route, the fallback checkout page (email, then card), the Apple Pay domain file, translations and the thank-you redirect, and lists the Stripe dashboard steps.
+
+### syntrix-events-check
+
+Read-only check of a product's Syntrix events against what the app actually has (quiz, email capture, trials, memberships, one-time items, upsells, thank-you page).
+
+- **Use it:** before running ads, after adding a funnel page, or when events look missing.
+- **Ask:** "check Syntrix events in this app", "which events are missing?", "set up tracking like fated-cards".
+- **You get:** a plain-words report: placed right, missing or wrong, and not needed. It reads the code (`@koonei/tracking` or hand-rolled), walks every funnel and payment path, then checks the live Syntrix store over MCP.
+
+### email-autocomplete
+
+Adds email autocomplete to every email input in a React or Next.js project.
+
+- **Use it:** signup, login or checkout emails get mistyped or faked, or a form should work like MySharpMind, fated-cards or song-builder.
+- **Ask:** "add email autocomplete", "add did-you-mean for emails".
+- **You get:** a provider dropdown on `@` ordered for the visitor's locale, a one-tap typo fix, a stricter format check and a server-side check that the domain can receive mail. It finds every email field (react-hook-form, shadcn, Formik, server actions, plain inputs) and matches the project's design.
+
+### monorepo-review
+
+Reviews a Next.js/Node monorepo.
+
+- **Use it:** before launch or paid traffic, or whenever someone asks to review, audit or check a monorepo.
+- **Ask:** "review this monorepo".
+- **You get:** a code review first, then technical checks for traffic readiness, database indexes, and exposed API keys or secrets.
+
+### tonnys-webapp-auto-qa
+
+Automatic risk-based QA of a web app MVP: landing pages, funnel, quiz, paywall, checkout, account, member area, AI feature.
+
+- **Use it:** after factory step 5 (prototype, Mode A) or step 6 (integrated, Mode B), before manual QA or launch.
+- **Ask:** "QA this web app", "re-check the funnel", "update the auto-QA report".
+- **You get:** separate Mode A and Mode B reports (Markdown + PDF, with screenshots). It collects the owner's decision for every finding, re-tests fixes, and logs Jira bugs after you confirm.
+
+### project-resources-figma
+
+Records a product's Figma link.
+
+- **Use it:** a Figma design for a product is ready (Claude project with Jira connected).
+- **Ask:** "add this Figma link to the project resources".
+- **You get:** `resources.md` in the attached Claude project created or updated with the link, and the same link posted as a comment on the project's Jira epic.
 
 ---
 

@@ -2,6 +2,14 @@
 
 Every earlier version is kept in [`history/`](history/) as `SKILL-vX.Y.Z.md` (v1.0.0 was named `koonei-product-factory`). Until 2.2.1 the skill lived in koonei-yuvraj/SaaS-konnei-claude-skill.
 
+## 2.3.0 (2026-12-21, requested by Tony)
+- **Added:** `references/design-standard.md`. Part A: mandatory standards for every product (design tokens, WCAG 2.2 AA readability, performance budget, motion safety, motion by screen type, conversion components, mobile first). Part B: five art directions with a style toolkit each (Calm premium, Bold product, Warm playful, Clinical trust, Editorial), a signature element per product, AI-looking patterns to avoid.
+- **Changed:** step 3a's name card also asks the art direction (no new stop). Step 3b writes direction, signature element and the full token set. Step 4's PROMPT.md uses Part A + the chosen toolkit instead of "tasteful animations".
+- **Added:** quality gate and approval loop in step 4: Claude fixes every Part A fail itself, then a click card (Approve / I want changes / Redo with another direction), at most 2 rounds, then build or Amit decides. Design rounds are recorded in `00_status.md`.
+- **Added:** composition rules from Daily Stronger (B2: scale contrast, photography first, a different layout per section, no identical card grids, overlays only for real product UI, no 4-icon strip) and a photo brief in step 3b (`03_photo_brief.md`, one recurring character, one light, shot list with prompts), generated in the step 4 hand-off before the screens.
+- **Tested** on Slow Chi (21 Dec 2026) with 9 photos generated from the photo brief: the test added the rules on a full shot list (no photo twice), mobile hero layout, contrast on gradient buttons and 14px minimum for widget labels.
+- **Why:** designs from the workflow came back clean but flat and template-like (e.g. Slow Chi).
+
 ## 2.2.2 (2026-12-18, requested by koonei-yuvraj)
 - **Moved:** the skill now lives in Koonei-ctrl/app-standards, `skills/koonei-product-factory-v2/`, with its old versions in `history/` and this changelog.
 - **Changed:** "Updating this skill" now saves each new version to this repo: the old version goes to `history/`, a changelog entry is added here, the plugin version is bumped and the change is pushed to `main` (or a pull request if `main` refuses).
